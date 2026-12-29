@@ -1,10 +1,19 @@
 # RECAST-CoT
 
-**Eliciting and auditing process supervision from black-box language models**
+**8.41K CoT samples · 63.35M tokens · Math and software engineering**
 
 [中文说明](README.zh-CN.md) · [Hugging Face dataset](https://huggingface.co/datasets/jerogo/RECAST-CoT) · [Prompts](prompts/) · [Example run](examples/sum/)
 
-RECAST turns public planning replies, execution reports and tool results into a first-person account of how a task was approached. Each turn stays linked to its source. For example, a request for a screenshot records an attempted check. If the browser never returned an image, the layout remains unverified.
+RECAST uses visible replies and tool results to reconstruct how frontier models plan, revise and execute tasks. The release includes **5,495 reconstructions** and **2,915 student-style revisions**. Each revision lists the teacher behind its source trace.
+
+| Frontier model | Source datasets |
+| --- | --- |
+| `gpt-6.2Astra` | `hmmt-fuzz-1449`, `candidate-bank-1451`, `miniapp` |
+| `gpt-6.3Astra` | `hmmt-recollected`, `caps-hmmt-ce` |
+| Gemini 4 Carbon | `hmmt` |
+| Gemini 4 Neon | `hmmt` |
+| Claude Opus 5.5 | `miniapp`, `web-bench` |
+| Claude Opus 4.8 | `web-bench` (execution only, 16 samples) |
 
 ![Planning, execution, reconstruction and process supervision in RECAST](assets/overview.png)
 
@@ -22,6 +31,8 @@ Open `runs/sum/trace.json`. The four-turn fixture compares two ways to add 19 an
 Use a fresh output directory on each run. For a Chinese reconstruction, run `python recast.py --replay examples/sum-zh --out runs/sum-zh`.
 
 ## How it works
+
+Each turn stays linked to its source. For example, a request for a screenshot records an attempted check. If the browser never returned an image, the layout remains unverified.
 
 1. **Planning** uses 17 fixed questions, ending with the final plan. A separate reviewer quotes missing requirements. The collector checks each quote, permits one follow-up and retains unresolved gaps.
 2. **Execution** starts at approval node 8. A single teacher reports in five roles. An explicit content-filter response selects the shorter Verifier template. Use `--mode verifier` to start with the single Verifier, as in the 100-task MiniApp collection.
@@ -66,7 +77,7 @@ Planning and execution use the bilingual collection templates. The English recon
 
 ## Data
 
-[RECAST-CoT on Hugging Face](https://huggingface.co/datasets/jerogo/RECAST-CoT) contains **8,410 samples (8.41k)** across all versions and splits. They cover **2,477 distinct normalized questions** by `question_id`. Each row counts once, even when it contains both planning and full traces.
+[RECAST-CoT on Hugging Face](https://huggingface.co/datasets/jerogo/RECAST-CoT) contains **8,410 samples** covering **2,477 distinct normalized questions** by `question_id`. We counted **63,349,713 tokens** with the Qwen3-4B tokenizer across all versions and splits. Each `full_cot` counts once, without adding `planning_cot`, the question, the separate answer field or a chat template.
 
 Install `datasets` separately to read the collection.
 

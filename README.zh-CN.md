@@ -1,10 +1,19 @@
 # RECAST-CoT
 
-**从黑箱语言模型采集和核查过程监督信号**
+**8.41K 条 CoT · 63.35M tokens · 数学与软件工程**
 
 [English](README.md) · [Hugging Face 数据集](https://huggingface.co/datasets/jerogo/RECAST-CoT) · [提示词](prompts/) · [中文回放示例](examples/sum-zh/)
 
-RECAST 用模型公开的规划回复、执行报告和工具结果，重建第一人称的解题过程。读者可以逐轮核对依据。例如，模型请求浏览器截图，只能说明它尝试检查页面。如果浏览器没有返回图像，页面布局就仍待验证。
+RECAST 根据前沿模型的可见回复和工具返回结果，重建模型如何制定计划、修订方案和执行任务。公开数据包含 **5,495 条重建稿**和 **2,915 条学生风格改写稿**。改写稿标注的是原始轨迹的教师模型。
+
+| 前沿模型 | 来源数据集 |
+| --- | --- |
+| `gpt-6.2Astra` | `hmmt-fuzz-1449`、`candidate-bank-1451`、`miniapp` |
+| `gpt-6.3Astra` | `hmmt-recollected`、`caps-hmmt-ce` |
+| Gemini 4 Carbon | `hmmt` |
+| Gemini 4 Neon | `hmmt` |
+| Claude Opus 5.5 | `miniapp`、`web-bench` |
+| Claude Opus 4.8 | `web-bench`（仅参与 16 条样本的执行阶段） |
 
 ![RECAST 的规划、执行、重建和过程监督流程](assets/overview.png)
 
@@ -22,6 +31,8 @@ python -m unittest -v
 每次运行请使用新输出目录。英文示例命令为 `python recast.py --replay examples/sum --out runs/sum`。
 
 ## 工作流程
+
+读者可以逐轮核对依据。例如，模型请求浏览器截图，只能说明它尝试检查页面。如果浏览器没有返回图像，页面布局就仍待验证。
 
 1. **规划**。模型在一次会话中依次回答 17 个固定问题，最后整理计划。独立复核模型引用遗漏的要求。程序核对引文后，最多补问一次，再记录仍未覆盖的内容。
 2. **执行**。节点 8 确认计划后开始执行。默认由同一个教师模型按五个角色报告进度。收到明确的内容过滤响应后，改用单验证师模板。使用 `--mode verifier` 可以从第一轮直接采用单验证师，与 100 题 MiniApp 采集方式一致。
@@ -66,7 +77,7 @@ python recast.py --archive runs/live/archive.json --out runs/new-review
 
 ## 数据集
 
-[Hugging Face 上的 RECAST-CoT](https://huggingface.co/datasets/jerogo/RECAST-CoT) 各版本和划分合计 **8,410 条样本（8.41k）**。按 `question_id` 跨版本去重后，得到 **2,477 个不同的规范化题面**。同一行中的规划轨迹和完整轨迹合计为一条样本。
+[Hugging Face 上的 RECAST-CoT](https://huggingface.co/datasets/jerogo/RECAST-CoT) 共有 **8,410 条样本**。按 `question_id` 跨版本去重后，得到 **2,477 个不同的规范化题面**。用 Qwen3-4B 分词器统计所有版本和划分的 `full_cot`，共 **63,349,713 个 token**。每条完整稿只计一次，未额外拼接 `planning_cot`、题面、独立答案字段或对话模板。
 
 读取数据需要另外安装 `datasets`。
 
