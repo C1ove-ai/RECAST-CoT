@@ -66,7 +66,9 @@ Planning and execution use the bilingual collection templates. The English recon
 
 ## Data
 
-[RECAST-CoT on Hugging Face](https://huggingface.co/datasets/jerogo/RECAST-CoT) groups rows by version and domain. Install `datasets` separately to read the collection.
+[RECAST-CoT on Hugging Face](https://huggingface.co/datasets/jerogo/RECAST-CoT) contains **8,410 samples (8.41k)** across all versions and splits. They cover **2,477 distinct normalized questions** by `question_id`. Each row counts once, even when it contains both planning and full traces.
+
+Install `datasets` separately to read the collection.
 
 ```python
 from datasets import load_dataset
@@ -77,15 +79,42 @@ print(row["planning_model"], row["execution_model"])
 print(row["question"], row["full_cot"][:300])
 ```
 
-| Configuration family | Math | Software engineering |
-| --- | ---: | ---: |
-| `four-role` | 1,660 | 714 |
-| `v0.7-r7` | 134 | 37 |
-| `v0.7-r6` | 1,389 | 714 |
-| `abcd-20261126` | 18 | 829 |
-| `student-v4` through `student-v8` | 583 each | — |
+### Reconstructions by dataset and closed-source model
 
-Append `-math` or `-software-engineering` to a family name. The 5,495 reconstructions and 2,915 student-style revisions overlap across versions. Prefer a single configuration and group related tasks before evaluation. The recorded closed teacher can differ by phase. The dataset card documents model identifiers, aliases, source families and missing fields.
+**5,495 rows.** A single teacher handled both planning and execution unless an arrow shows **planning → execution**. The 16 Web-Bench rows that switched models count once. Claude Opus 5.5 covers both `anthropic/claude-opus-5.5` and `claude-opus-5-5`.
+
+| Dataset | Teacher | `abcd-20261126` | `v0.7-r6` | `v0.7-r7` | `four-role` | Total |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `hmmt` | Gemini 4 Carbon | 9 | 9 | 0 | 9 | 27 |
+| `hmmt` | Gemini 4 Neon | 9 | 9 | 0 | 9 | 27 |
+| `hmmt-fuzz-1449` | gpt-6.2Astra | 0 | 1,371 | 134 | 1,349 | 2,854 |
+| `hmmt-recollected` | gpt-6.3Astra | 0 | 0 | 0 | 53 | 53 |
+| `caps-hmmt-ce` | gpt-6.3Astra | 0 | 0 | 0 | 240 | 240 |
+| **Math** | | **18** | **1,389** | **134** | **1,660** | **3,201** |
+| `candidate-bank-1451` | gpt-6.2Astra | 569 | 569 | 18 | 569 | 1,725 |
+| `miniapp` | gpt-6.2Astra | 145 | 145 | 19 | 145 | 454 |
+| `miniapp` | Claude Opus 5.5 | 15 | 0 | 0 | 0 | 15 |
+| `web-bench` | Claude Opus 5.5 | 84 | 0 | 0 | 0 | 84 |
+| `web-bench` | Claude Opus 5.5 → Claude Opus 4.8 | 16 | 0 | 0 | 0 | 16 |
+| **Software engineering** | | **829** | **714** | **37** | **714** | **2,294** |
+| **Total** | | **847** | **2,103** | **171** | **2,374** | **5,495** |
+
+Append `-math` or `-software-engineering` to the version name to load a configuration. The dataset card lists the model identifiers and source datasets.
+
+### Student-style revisions by source teacher
+
+**2,915 rows.** Each version from `student-v4-math` through `student-v8-math` revises the same 583 math problems, with 525 training and 58 validation examples per version. The teacher column identifies the model behind the source trace. The revisions include editorial changes.
+
+| Dataset | Source teacher | V4 | V5 | V6 | V7 | V8 | Total |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `hmmt` | Gemini 4 Carbon | 3 | 3 | 3 | 3 | 3 | 15 |
+| `hmmt` | Gemini 4 Neon | 1 | 1 | 1 | 1 | 1 | 5 |
+| `hmmt-fuzz-1449` | gpt-6.2Astra | 286 | 286 | 286 | 286 | 286 | 1,430 |
+| `hmmt-recollected` | gpt-6.3Astra | 53 | 53 | 53 | 53 | 53 | 265 |
+| `caps-hmmt-ce` | gpt-6.3Astra | 240 | 240 | 240 | 240 | 240 | 1,200 |
+| **Total** | | **583** | **583** | **583** | **583** | **583** | **2,915** |
+
+For evaluation, select a single configuration and keep related problems in the same split. Different `question_id` values can still belong to the same problem family.
 
 ## License
 
