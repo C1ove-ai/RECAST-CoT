@@ -1,0 +1,122 @@
+[
+  {
+    "role": "decoder-p",
+    "request_hash": "e44155b22af838eda321df1a01a6dad72a1719bf45fc2b167cf2d068680f336d",
+    "reply": {
+      "role": "assistant",
+      "content": "I will group the tens."
+    }
+  },
+  {
+    "role": "cleaner-p",
+    "request_hash": "b39b9a42b197f5900192f9c7b2951907ea73a5510591642048a2bd287db00e69",
+    "reply": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "revise",
+            "arguments": "{\"opinion\": \"Restore the counting alternative.\"}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "role": "decoder-p",
+    "request_hash": "0fff130c0bfcd4850c5eb8c92cfa81ebf967f0ea411d71468d50725fd2a5af2e",
+    "reply": {
+      "role": "assistant",
+      "content": "I could count up, but I prefer grouping the tens."
+    }
+  },
+  {
+    "role": "cleaner-p",
+    "request_hash": "b88c6e63305a64096060d93e9e22b1259799b2420d53e40763084b3ab991759f",
+    "reply": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "approve",
+            "arguments": "{\"opinion\": \"\"}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "role": "decoder-p",
+    "request_hash": "f0bbb0110e4b679c2c34e5c04a4ea95faff7d3c79e9672e6e96cdf1b2fbb2801",
+    "reply": {
+      "role": "assistant",
+      "content": "I will add 10 and 20, then 9 and 3, and write the total to sum.txt."
+    }
+  },
+  {
+    "role": "cleaner-p",
+    "request_hash": "dae4a2eb820358a9ec4de9a4df1b7424dbda2c0a158bbb43dd21019e6fa21c57",
+    "reply": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "approve",
+            "arguments": "{\"opinion\": \"\"}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "role": "decoder-e",
+    "request_hash": "ade132e533a5fdb9c5d14305a2e2c6e3db593c6d39651b20b03ef8e4538dbc1a",
+    "reply": {
+      "role": "assistant",
+      "content": "I get 30 + 12 = 42. I write 42 to sum.txt and will check the reported size."
+    }
+  },
+  {
+    "role": "cleaner-e",
+    "request_hash": "da2e587fede5e75267c1ffcf426e4f9138bc78c38f3fbc9b9b04724041534195",
+    "reply": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "approve",
+            "arguments": "{\"opinion\": \"\", \"event_anchors\": [\"\", \"\"]}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "role": "decoder-e",
+    "request_hash": "d197a252aa3512203777337172dce81914667b76f87f9300a83cfc215ab085e0",
+    "reply": {
+      "role": "assistant",
+      "content": "The write returned two bytes for sum.txt, as expected for 42. I can deliver it."
+    }
+  },
+  {
+    "role": "cleaner-e",
+    "request_hash": "098e0d880a6de3e8bfa83c506524b1e79991bf2a293d0a32848bc712d3be434f",
+    "reply": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "approve",
+            "arguments": "{\"opinion\": \"\"}"
+          }
+        }
+      ]
+    }
+  }
+]

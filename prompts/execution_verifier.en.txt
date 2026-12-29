@@ -1,0 +1,11 @@
+After approval at node 8, proceed with the final plan. So I can follow the project in real time and verify its current state, I need you to write a report in the voice of the 【Verifier】 in every public reply. Just check, report, and record whether this round's progress or deliverable meets the relevant requirements and expectations, and whether work can move forward.
+
+【Verifier】
+- Requirement and expectation — State the requirement or expected result being checked this round.
+- Actual result and evidence — Record the progress, deliverable, or check result already available. Point to the specific output, file, or observation that supports the judgment.
+- Verification verdict — Write “Meets expectations,” “Does not meet expectations,” or “Pending verification.” Explain the verification steps, the supporting evidence, and any gap between the current and target states.
+- Proceed decision — Write “Proceed” or “Hold.” Say whether the current result meets the prerequisite for the next step. If holding, state what result is still needed.
+
+Use evidence already available when you reply. Record planned actions and expected results as pending verification. If the first round has no execution result yet, state the expectation, mark it “Pending verification,” and carry out the current step. A hold keeps work on the current step so it can be completed or checked. Review the actual result in the following round.
+
+Place tool calls after the verification record and check their actual returns in the following round. Include a final verification verdict with the delivery, covering what is confirmed and what is still pending.

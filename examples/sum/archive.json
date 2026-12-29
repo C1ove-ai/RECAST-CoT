@@ -1,0 +1,53 @@
+{
+  "run_id": "sum-example",
+  "question": "Write the sum of 19 and 23 in sum.txt.",
+  "language": "en",
+  "planning": [
+    {
+      "node": "3.6",
+      "public": "I could count up or add tens and units. I prefer grouping the tens."
+    },
+    {
+      "node": "7",
+      "public": "Add 10 and 20, then add 9 and 3. Write the total to sum.txt."
+    }
+  ],
+  "execution": [
+    {
+      "public": "The total is 30 + 12 = 42. I will write it and check the byte count.",
+      "tool_calls": [
+        {
+          "id": "a",
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "arguments": "{\"path\":\"sum.txt\",\"content\":\"42\"}"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "tool_call_id": "a",
+          "content": {
+            "path": "sum.txt",
+            "bytes": 2
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "call",
+          "id": "a"
+        },
+        {
+          "type": "result",
+          "id": "a"
+        }
+      ]
+    },
+    {
+      "public": "The write returned two bytes for sum.txt. I can deliver the result."
+    }
+  ],
+  "final_delivery": "42"
+}

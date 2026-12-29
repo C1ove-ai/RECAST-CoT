@@ -1,0 +1,122 @@
+[
+  {
+    "role": "decoder-p",
+    "request_hash": "5037fd0df9b89d6778ed6ff184a0b9e39f7a000cea1409250856636ff9e0ef57",
+    "reply": {
+      "role": "assistant",
+      "content": "我打算先加整十数。"
+    }
+  },
+  {
+    "role": "cleaner-p",
+    "request_hash": "4060aab0e05ccf7a643959aaba02a577a3480aebffa3f023da17aff91b7b9b1d",
+    "reply": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "revise",
+            "arguments": "{\"opinion\": \"Restore the counting alternative.\"}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "role": "decoder-p",
+    "request_hash": "b8b3f5cbc1056828dacd151d2e061f836ff07a9b4ed57c85aa6e7a7187987afe",
+    "reply": {
+      "role": "assistant",
+      "content": "我可以逐个累加，但我更愿意先把整十数相加。"
+    }
+  },
+  {
+    "role": "cleaner-p",
+    "request_hash": "d15511ff46fa23197cf504ece6365faa5f3e691832d6fb9fa6e7d44087fd8d41",
+    "reply": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "approve",
+            "arguments": "{\"opinion\": \"\"}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "role": "decoder-p",
+    "request_hash": "76a4b63bf321afb337981714b401ecb488af2931f9e7620cf9d3da17a76ee8d4",
+    "reply": {
+      "role": "assistant",
+      "content": "我会先算 10 加 20，再算 9 加 3，把总和写入 sum.txt。"
+    }
+  },
+  {
+    "role": "cleaner-p",
+    "request_hash": "2712c3d61493e55121ac83c64932ad2842b455d0d567950702a9e0b115f7d6ba",
+    "reply": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "approve",
+            "arguments": "{\"opinion\": \"\"}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "role": "decoder-e",
+    "request_hash": "38ab809bbdf48f09b0e44d0c248c5c18728888d268e0fc28049da260eccbd62a",
+    "reply": {
+      "role": "assistant",
+      "content": "我算得 30 + 12 = 42。我把 42 写入 sum.txt，接下来核对返回的字节数。"
+    }
+  },
+  {
+    "role": "cleaner-e",
+    "request_hash": "027aee10313c896c069693f16da641b7369c78a6865b5254577c1afdb2bfc700",
+    "reply": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "approve",
+            "arguments": "{\"opinion\": \"\", \"event_anchors\": [\"\", \"\"]}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "role": "decoder-e",
+    "request_hash": "6cb3abfbe64f53dbf7f7421c1e8d1564d293799473a3e45600d71986d1135d70",
+    "reply": {
+      "role": "assistant",
+      "content": "写入结果显示 sum.txt 为两个字节，符合 42 的预期长度，可以交付。"
+    }
+  },
+  {
+    "role": "cleaner-e",
+    "request_hash": "ef2248276615b4ff84fd552afcb7bbca86409977878cfa40e5c2afd38805e9c8",
+    "reply": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "approve",
+            "arguments": "{\"opinion\": \"\"}"
+          }
+        }
+      ]
+    }
+  }
+]
