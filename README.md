@@ -81,7 +81,7 @@ print(row["question"], row["full_cot"][:300])
 
 ### Reconstructions by dataset and closed-source model
 
-**5,495 rows.** A single teacher handled both planning and execution unless an arrow shows **planning → execution**. The 16 Web-Bench rows that switched models count once. Claude Opus 5.5 covers both `anthropic/claude-opus-5.5` and `claude-opus-5-5`.
+**5,495 rows.** A single teacher handled both planning and execution unless an arrow shows **planning → execution**. The 16 Web-Bench rows that switched models count once.
 
 | Dataset | Teacher | `abcd-20261126` | `v0.7-r6` | `v0.7-r7` | `four-role` | Total |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
